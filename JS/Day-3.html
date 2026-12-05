@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Document</title>
+</head>
+<body>
+    <p id="para1">Hello</p>
+    <button id="btn">change</button>
+    <!-- Getter Methods:To get Html element from DOM -->
+    <!-- Setter Methpds:add the Html element and modify the Html element in DOM from Dom -->
+     
+    <script>
+        //Getter Methods
+        let p1=document.getElementById('para1');
+        let btn=document.getElementById('btn');
+
+        // p1.textContent="Developer"
+        
+        //event
+        //--addEventListener("event",callback function)
+
+        btn.addEventListener("click",function(){
+            console.log("Button is clicked");
+            p1.textContent="Developer"
+        })
+        
+
+        // console.log(p1);
+        // console.log(p1.textContent);
+
+    </script>
+
+    
+</body>
+</html>

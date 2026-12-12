@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Login Form</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://www.gstatic.com/firebasejs/8.10.1/firebase.js"></script>
+    <script defer src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script defer src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+</head>
+<body>
+    <div class="max-w-[100%]">
+        <div class="w-[90%] mx-auto flex h-screen flex justify-center items-center">
+            <div class="flex flex-col items-center border p-5 rounded-lg gap-5">
+                <h1>Form</h1>
+                <form id="form" novalidate>
+                    <div class="flex flex-col gap-2">
+                        <label>Email:</label>
+                        <input id="email" class="border border-black p-2 rounded" type="email" name="email" required>
+                        <p id="emailError" class="text-red-500"></p>
+                    </div>
+
+                    <div class="flex flex-col gap-2">
+                        <label>Password:</label>
+                        <input id="password" class="border border-black p-2 rounded" type="password" name="password" required>
+                        <p id="passwordError" class="text-red-500"></p>
+                    </div>
+
+                    <div class="flex items-center justify-center gap-5">
+                        <button class=" mt-4 p-2 hover:bg-green-700 rounded-lg bg-green-600 text-white transitio-all">Login</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const form=document.getElementById("form")
+        const email=document.getElementById("email")
+        const password=document.getElementById("password")
+        const emailError=document.getElementById("emailError")
+        const passwordError=document.getElementById("passwordError")
+
+
+        //console.dir(emailError)
+        //console.dir(form)
+         //console.dir(email)
+        // console.dir(password)
+       
+
+        //addEventListener("event",callback)
+        form.addEventListener("submit",(e)=>{
+            e.preventDefault()
+            var valid=advanced(email.value,password.value)
+            if(valid)
+            {
+                saveData(email.value,password.value);
+                form.reset()
+            }
+        })
+
+
+
+            var saveData=(email,password)=>{
+                const firebaseConfig = {
+                apiKey: "",
+                authDomain: "",
+                databaseURL: "",
+                projectId: "",
+                storageBucket: "",
+                messagingSenderId: "",
+                appId: ""
+                };
+
+                firebase.initializeApp(firebaseConfig);
+
+                const db = firebase.database().ref("Javascript-Firebase");
+                db.push({
+                    email:email,
+                    password:password
+                });
+            }
+            
+
+
+
+        email.addEventListener("input",(e)=>{
+        
+            var emailRegex=/^\S+@\S+\.\S+$/;
+            if(e.target.value=="")
+            {
+                emailError.textContent="Email is required"
+            }
+            else if(emailRegex.test(e.target.value))
+            {
+                emailError.textContent=""
+            }
+            else{
+                emailError.textContent="Email is invalid"
+            }
+        })
+
+        password.addEventListener("input",(e)=>{
+            var passwordRegex=/^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{8,}$/
+            if(e.target.value=="")
+            {
+                passwordError.textContent="Password is required"
+            }
+            else if(passwordRegex.test(e.target.value))
+            {
+                passwordError.textContent=""
+            }
+            else{
+                passwordError.textContent="Password is invalid"
+            }
+        })
+
+
+        var advanced=(email,password)=>{
+            var valid=true
+            var emailRegex=/^\S+@\S+\.\S+$/;
+            var passwordRegex=/^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{8,}$/
+
+            if(emailRegex.test(email))
+            {
+                console.log("Email is valid");
+                emailError.textContent="";
+            }
+            else{
+                // console.log("Email is invalid")
+                emailError.textContent="Email is invalid"
+                valid=false;
+            }
+
+            if(passwordRegex.test(password))
+            {
+                console.log("Password is valid")
+                passwordError.textContent="";
+            }
+            else{
+                // console.log("Password is invalid")
+                passwordError.textContent="Password is invalid"
+                valid=false;
+            }
+
+            return valid;
+
+        }
+
+    </script>
+</body>
+</html>
